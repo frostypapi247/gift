@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project (fork)</title><meta name="title" content="Untitled Project (fork)"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d402d">
+  <title>Cycle of Gifting</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
+  <style>
+    :root {
+      --green-950:#092d20;
+      --green-900:#0d402d;
+      --green-800:#145338;
+      --green-700:#1c7048;
+      --green-100:#e6f4e9;
+      --green-50:#f3faf4;
+      --cream:#f8fbf6;
+      --ink:#19382a;
+      --muted:#687b6d;
+      --line:#dce9dd;
+      --white:#fff;
+      --amber:#e8a72a;
+      --red:#c74747;
+      --rainbow:linear-gradient(115deg,#ef5350,#ffb74d,#ffee58,#66bb6a,#42a5f5,#ab47bc);
+      --shadow:0 16px 42px rgba(9,45,32,.09);
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0;
+      color:var(--ink);
+      background:var(--cream);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    button,input,select { font:inherit }
+    button { cursor:pointer }
+    a { color:inherit;text-decoration:none }
+
+    .topbar {
+      position:sticky;top:0;z-index:5;
+      height:76px;padding:0 max(16px,calc((100% - 1200px)/2));
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      background:rgba(248,251,246,.94);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .brand { display:flex;align-items:center;gap:12px;color:var(--green-950) }
+    .brand-mark {
+      width:48px;height:48px;display:grid;place-items:center;border-radius:16px;
+      color:#fff;background:var(--green-900);box-shadow:0 8px 20px #0d402d36;
+    }
+    .brand-mark svg { width:37px;height:37px }
+    .brand-name { font-size:19px;font-weight:950;letter-spacing:-.8px }
+    .brand-tag { display:block;margin-top:1px;color:var(--green-700);
+      font-size:9px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase }
+    .top-actions { display:flex;align-items:center;gap:8px }
+    .button {
+      border:0;border-radius:999px;padding:11px 16px;
+      color:white;background:var(--green-800);font-weight:800;
+      transition:.16s ease;
+    }
+    .button:hover { background:var(--green-700);transform:translateY(-1px) }
+    .button.light { color:var(--green-900);background:white;border:1px solid #b9d3bd }
+    .button.small { padding:9px 12px;font-size:12px }
+    .button.red { background:var(--red) }
+    .user-chip { display:none;padding:8px 12px;border-radius:999px;
+      color:var(--green-900);background:var(--green-100);font-size:12px;font-weight:800 }
+
+    main { width:min(1200px,calc(100% - 30px));margin:auto;padding:34px 0 70px }
+    .hero {
+      position:relative;overflow:hidden;padding:34px clamp(20px,5vw,56px);
+      border-radius:26px;color:white;background:
+      radial-gradient(circle at 85% 10%,#80bd8140,transparent 28%),
+      linear-gradient(125deg,var(--green-950),var(--green-800));
+      box-shadow:var(--shadow);
+    }
+    .hero:after {
+      content:"";position:absolute;width:250px;height:250px;right:-70px;bottom:-145px;
+      border:1px solid #ffffff28;border-radius:50%;
+      box-shadow:0 0 0 26px #ffffff0a,0 0 0 53px #ffffff08;
+    }
+    .eyebrow { color:#bfe6c4;font-size:11px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase }
+    h1 { max-width:760px;margin:10px 0 12px;font-size:clamp(34px,5vw,58px);
+      line-height:1.02;letter-spacing:-2.5px }
+    .hero p { max-width:780px;color:#e3f1e5;font-size:15px;line-height:1.75;margin:0 }
+    .hero-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:22px }
+    .hero .button { color:var(--green-950);background:#c6edca }
+    .hero .button.light { color:white;background:transparent;border-color:#ffffff70 }
+    .notice {
+      margin:18px 0;padding:13px 15px;border:1px solid #eddaa8;border-radius:14px;
+      color:#70551a;background:#fff7df;font-size:12px;line-height:1.55
+    }
+    .notice strong { display:block;margin-bottom:2px }
+
+    .grid { display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);
+      gap:18px;align-items:start;margin-top:20px }
+    .card { overflow:hidden;border:1px solid var(--line);border-radius:20px;
+      background:var(--white);box-shadow:var(--shadow) }
+    .card-head { display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:18px 20px 14px;border-bottom:1px solid var(--line) }
+    .card-head h2 { margin:0;font-size:17px;letter-spacing:-.35px }
+    .card-head p { margin:4px 0 0;color:var(--muted);font-size:11px }
+    .card-body { padding:17px 20px }
+    .badge { padding:7px 10px;border-radius:999px;color:var(--green-900);
+      background:var(--green-100);font-size:10px;font-weight:900;white-space:nowrap }
+    select,input { color:var(--ink);border:1px solid #d7e3d8;border-radius:10px;
+      background:white;padding:10px 11px;outline:none }
+    select:focus,input:focus { border-color:#65a575;box-shadow:0 0 0 3px #e5f2e7 }
+    .board-select { font-weight:800 }
+
+    /* Board tree: centre legend, two guides, four builders, eight gifters */
+    .board-wrap { padding:18px 8px 7px;overflow:hidden }
+    .board {
+      position:relative;width:min(680px,100%);aspect-ratio:1.24;margin:auto;
+      border-radius:50%;background:
+      radial-gradient(ellipse,transparent 0 18%,#e3efe4 18.2% 18.6%,transparent 18.8% 39%,
+        #e3efe4 39.2% 39.6%,transparent 39.8% 61%,#e3efe4 61.2% 61.6%,transparent 61.8%),
+      #f8fcf7;
+    }
+    .board:before {
+      content:"";position:absolute;inset:4% 7%;border:1px dashed #c6d9c8;border-radius:50%;
+    }
+    .board:after {
+      content:"";position:absolute;left:50%;top:8%;bottom:8%;border-left:1px dashed #adcab1;
+    }
+    .legend {
+      position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);
+      width:100px;height:100px;border:5px solid #cde8d0;border-radius:50%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      color:white;background:var(--green-900);text-align:center;
+      box-shadow:0 8px 22px #0d402d30;
+    }
+    .legend .spark { color:#f4d46d;font-size:20px;line-height:1 }
+    .legend b { margin-top:3px;font-size:11px;letter-spacing:.5px }
+    .legend small { opacity:.82;font-size:8px }
+    .seat {
+      position:absolute;z-index:1;transform:translate(-50%,-50%);
+      width:54px;height:54px;border:1px solid #cfe0d1;border-radius:17px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      color:var(--green-900);background:white;box-shadow:0 5px 14px #0d402d13;
+      transition:.2s;
+    }
+    .seat .seat-icon { font-size:15px;line-height:1 }
+    .seat .seat-num { margin-top:3px;color:var(--muted);font-size:9px;font-weight:900 }
+    .seat.filled { color:#145c34;background:#dbf3df;border:2px solid #2c9a53 }
+    .seat.pending { color:#9a650a;background:#fff0cc;border:2px solid var(--amber) }
+    .seat.invites-two { color:#5b3b89;background:white;border:3px solid transparent;
+      background:linear-gradient(white,white) padding-box,var(--rainbow) border-box }
+    .seat.removed { color:#a52e31;background:#ffe3e1;border:2px solid var(--red) }
+    .seat.me { box-shadow:0 0 0 4px #b7e8bd,0 5px 14px #0d402d13 }
+    .board-legend { display:flex;justify-content:center;flex-wrap:wrap;gap:13px;
+      padding:9px;color:var(--muted);font-size:10px }
+    .board-legend span { display:flex;align-items:center;gap:5px }
+    .key { width:10px;height:10px;border-radius:50%;background:#40a55c }
+    .key.pending { background:var(--amber) }
+    .key.empty { background:white;border:1px solid #cbd9cc }
+    .key.rainbow { background:var(--rainbow) }
+    .board-footer { display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:13px 18px;border-top:1px solid var(--line);flex-wrap:wrap }
+    .board-footer small { color:var(--muted);font-size:10px;line-height:1.45 }
+
+    .side { display:grid;gap:18px }
+    .level-list { display:grid;gap:7px }
+    .level {
+      width:100%;display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:9px;
+      padding:9px;text-align:left;color:var(--ink);background:white;
+      border:1px solid var(--line);border-radius:12px
+    }
+    .level.active { background:var(--green-50);border-color:var(--green-700) }
+    .level.locked { opacity:.52 }
+    .level-icon { width:35px;height:35px;border-radius:11px;background:#edf4ec;
+      display:grid;place-items:center }
+    .level-name { display:block;font-size:12px;font-weight:900 }
+    .level-price { display:block;margin-top:2px;color:var(--muted);font-size:10px }
+    .level-state { color:var(--muted);font-size:9px;font-weight:900 }
+    .invite-box { padding:13px;border:1px solid #d9e9da;border-radius:14px;background:var(--green-50) }
+    .invite-box h3 { margin:0 0 5px;font-size:13px }
+    .invite-box p { margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.5 }
+    .invite-row { display:flex;gap:6px }
+    .invite-row input { min-width:0;flex:1;font-size:10px }
+    .invite-count { margin-top:8px;color:var(--muted);font-size:10px }
+    .invite-count strong { color:var(--green-800) }
+    .chat { height:220px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:#fbfdf9 }
+    .message { max-width:88% }
+    .message.mine { align-self:flex-end }
+    .message-name { margin:0 0 3px 4px;color:var(--muted);font-size:9px }
+    .bubble { padding:8px 10px;border-radius:12px 12px 12px 4px;background:#eaf4eb;
+      font-size:11px;line-height:1.45;overflow-wrap:anywhere }
+    .mine .bubble { color:white;background:var(--green-800);border-radius:12px 12px 4px 12px }
+    .chat-form { display:flex;gap:7px;padding:10px;border-top:1px solid var(--line) }
+    .chat-form input { min-width:0;flex:1;font-size:11px }
+    .contacts { display:grid;gap:8px }
+    .contact { display:flex;justify-content:space-between;gap:8px;padding:10px;
+      border:1px solid var(--line);border-radius:11px;font-size:11px;font-weight:800 }
+    .contact span:last-child { color:var(--muted);font-weight:500 }
+    .social-buttons { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px }
+    .social { padding:10px;border-radius:11px;text-align:center;color:white;font-size:11px;font-weight:850 }
+    .whatsapp { background:#168c4b }
+    .telegram { background:#2588c7 }
+
+    .backdrop { position:fixed;inset:0;z-index:10;display:none;place-items:center;
+      padding:16px;background:#082b1ecc }
+    .backdrop.open { display:grid }
+    .modal { position:relative;width:min(460px,100%);max-height:92vh;overflow:auto;
+      padding:24px;border-radius:20px;background:white;box-shadow:0 24px 80px #0004 }
+    .modal h2 { margin:0 0 7px;letter-spacing:-.7px }
+    .modal p { color:var(--muted);font-size:12px;line-height:1.5 }
+    .close { position:absolute;right:14px;top:10px;border:0;background:none;color:var(--muted);font-size:25px }
+    label { display:block;margin:12px 0 5px;font-size:11px;font-weight:900 }
+    .field { width:100% }
+    .iti { width:100% }
+    .iti input { width:100%;padding-left:88px!important }
+    .modal .button { width:100%;margin-top:15px }
+    .fine-print { font-size:10px!important }
+    .form-switch { margin-top:12px;color:var(--green-800);font-size:12px;text-align:center;cursor:pointer }
+    .legend-actions { display:flex;gap:8px }
+    .legend-actions .button { flex:1 }
+    .toast { position:fixed;z-index:20;bottom:20px;left:50%;transform:translate(-50%,15px);
+      opacity:0;pointer-events:none;max-width:calc(100% - 24px);padding:11px 15px;
+      border-radius:999px;color:white;background:var(--green-950);font-size:11px;
+      text-align:center;transition:.22s }
+    .toast.show { opacity:1;transform:translate(-50%,0) }
+
+    @media(max-width:900px) {
+      .grid { grid-template-columns:1fr }
+      .side { grid-template-columns:1fr 1fr;align-items:start }
+      .chat-card { grid-column:1/-1 }
+    }
+    @media(max-width:600px) {
+      .topbar { height:66px;padding:0 11px }
+      .brand-mark { width:39px;height:39px }
+      .brand-name { font-size:15px }
+      .brand-tag { font-size:8px }
+      .top-actions .light { display:none }
+      .top-actions .button { padding:9px 11px;font-size:11px }
+      main { width:calc(100% - 22px);padding-top:20px }
+      .hero { padding:25px 20px;border-radius:20px }
+      .hero p { font-size:13px }
+      .side { grid-template-columns:1fr }
+      .chat-card { grid-column:auto }
+      .card-head,.card-body { padding-left:14px;padding-right:14px }
+      .seat { width:43px;height:43px;border-radius:13px }
+      .legend { width:82px;height:82px }
+      .board { aspect-ratio:1.05 }
+    }
+  </style>
+
+
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Cycle of Gifting home">
+    <span class="brand-mark" aria-hidden="true">
+      <!-- Original cycle, heart and growing-leaf mark -->
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M10 13A12 12 0 0 1 30 11l3 3" stroke="white" stroke-width="3" stroke-linecap="round"></path>
+        <path d="m29 14 5-1 1-5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M30 27A12 12 0 0 1 10 29l-3-3" stroke="white" stroke-width="3" stroke-linecap="round"></path>
+        <path d="m11 26-5 1-1 5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M20 14c-4-4-8 2 0 7 8-5 4-11 0-7Z" fill="#F3D36C"></path>
+        <path d="M20 21v7m0-4c-3-1-4-3-4-4m4 2c3-1 4-3 4-4" stroke="#F3D36C" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </span>
+    <span><span class="brand-name">CYCLE OF GIFTING</span>
+      <span class="brand-tag">Give · Grow · Give again</span></span>
+  </a>
+  <div class="top-actions">
+    <span class="user-chip" id="userChip"></span>
+    <button class="button light" id="authButton">Create account</button>
+    <button class="button" id="logoutButton" hidden="">Log out</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">A simple idea with a lasting impact</div>
+    <h1>Give what you can.<br>Help something grow.</h1>
+    <p>
+      When we give to something we believe in, generosity can help it grow—and that growth
+      can inspire more giving. A gift can be a donation, a shared skill, a kind word, or a
+      commitment to support a cause. Together, small acts can help strengthen communities
+      and create opportunities for the future.
+    </p>
+    <div class="hero-actions">
+      <button class="button" id="joinButton">Join the community</button>
+      <a class="button light" href="#our-story">Read our story</a>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Prototype notice</strong>
+    This page is a visual demonstration. It does not process donations, verify gifts or invites,
+    provide secure accounts, or save shared data to a server.
+  </div>
+
+  <section class="grid">
+    <article class="card">
+      <div class="card-head">
+        <div><h2 id="boardTitle">Foundation Board</h2><p id="boardSubtitle">Board #F-001</p></div>
+        <select class="board-select" id="boardSelect" aria-label="Choose board level"></select>
+      </div>
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <div class="legend"><span class="spark">✦</span><b>LEGEND</b><small>Guide · Builder · Gifter</small></div>
+        </div>
+        <div class="board-legend">
+          <span><i class="key"></i> Approved</span>
+          <span><i class="key pending"></i> 1 invite</span>
+          <span><i class="key rainbow"></i> 2 invites</span>
+          <span><i class="key empty"></i> Awaiting approval</span>
+        </div>
+      </div>
+      <div class="board-footer">
+        <small id="boardCount"></small>
+        <button class="button small" id="splitButton">Preview board split</button>
+      </div>
+    </article>
+
+    <aside class="side">
+      <article class="card">
+        <div class="card-head"><div><h2>Board journey</h2><p>Levels shown in order</p></div></div>
+        <div class="card-body"><div class="level-list" id="levelList"></div></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><div><h2>Invite your community</h2><p>Share your personal link</p></div></div>
+        <div class="card-body">
+          <div class="invite-box">
+            <h3>Invite at least 2 people</h3>
+            <p>Invitations are not verified in this demo.</p>
+            <div class="invite-row">
+              <input id="inviteLink" readonly="" aria-label="Invitation link">
+              <button class="button small" id="copyInvite">Copy</button>
+            </div>
+            <div class="invite-count">Demo invite count: <strong id="inviteCount">0 / 2</strong></div>
+            <button class="button light small" id="demoInvite" style="width:100%;margin-top:9px">
+              Demo: record an invite
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card chat-card">
+        <div class="card-head"><div><h2>Board chat</h2><p>Local demo chat</p></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" maxlength="300" placeholder="Write a message…" required="">
+          <button class="button small">Send</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><div><h2>Support</h2><p>We’re here to help</p></div></div>
+        <div class="card-body">
+          <div class="contacts">
+            <a class="contact" href="mailto:support@example.com"><span>✉ Email support</span><span>Contact us</span></a>
+            <a class="contact" href="tel:+18005550199"><span>☎ Phone support</span><span>Call us</span></a>
+          </div>
+          <div class="social-buttons">
+            <!-- Replace these example numbers/usernames with your official accounts. -->
+            <a class="social whatsapp" href="https://wa.me/15551234567" target="_blank" rel="noopener">WhatsApp chat</a>
+            <a class="social telegram" href="https://t.me/YourSupportUsername" target="_blank" rel="noopener">Telegram chat</a>
+          </div>
+        </div>
+      </article>
+    </aside>
+  </section>
+
+  <section class="card" id="our-story" style="margin-top:20px">
+    <div class="card-head"><div><h2>The Cycle of Gifting</h2><p>Give · Grow · Inspire more giving</p></div></div>
+    <div class="card-body" style="line-height:1.8;color:#506456;font-size:13px">
+      <p>Giving is not only about how much we give. It is about choosing to take part.
+      One person’s contribution can support learning, help a community project take root,
+      or provide resources where they are needed. With time, care, and shared purpose,
+      thoughtful acts can help create lasting change.</p>
+      <p>You do not need to wait until you can make a large gift. Share what feels meaningful
+      and manageable, encourage someone, offer your time or talents, or support a cause you
+      believe in. Give what you can, help something grow, and let that growth inspire the next gift.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Register / login modal -->
+<div class="backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <button class="close" data-close="authModal" aria-label="Close">×</button>
+    <h2 id="authTitle">Create your account</h2>
+    <p id="authDescription">Join as a gifter and be part of a community that helps good things grow.</p>
+    <form id="authForm">
+      <div id="registerFields">
+        <label for="fullName">Full name</label>
+        <input class="field" id="fullName" autocomplete="name" placeholder="Your full name">
+        <label for="phone">Phone number</label>
+        <input class="field" id="phone" type="tel" autocomplete="tel">
+      </div>
+      <label for="email">Email address</label>
+      <input class="field" id="email" type="email" autocomplete="email" required="" placeholder="you@example.com">
+      <label for="password">Password</label>
+      <input class="field" id="password" type="password" autocomplete="current-password" required="" minlength="8" placeholder="At least 8 characters">
+      <p class="fine-print">Demo only: never enter a real password here. This page does not securely authenticate users.</p>
+      <button class="button" id="authSubmit">Create demo account</button>
+    </form>
+    <div class="form-switch" id="authSwitch">Already have an account? Log in</div>
+  </div>
+</div>
+
+<!-- Demo legend actions; hidden unless the logged-in demo profile is the board legend. -->
+<div class="backdrop" id="legendModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="close" data-close="legendModal" aria-label="Close">×</button>
+    <h2>Legend controls</h2>
+    <p>These actions only change the local demo display. Production permissions must be enforced on the server.</p>
+    <label for="memberSelect">Select gifter position</label>
+    <select class="field" id="memberSelect"></select>
+    <div class="legend-actions">
+      <button class="button" id="approveButton">Approve gifter</button>
+      <button class="button red" id="removeButton">Remove gifter</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+<script>
+  const levels = [
+    {id:"foundation",name:"Foundation Board",price:1,icon:"🌱",code:"F"},
+    {id:"coal",name:"Coal Board",price:5,icon:"⚫",code:"C"},
+    {id:"bronze",name:"Bronze Board",price:10,icon:"🥉",code:"B"},
+    {id:"silver",name:"Silver Board",price:25,icon:"🥈",code:"S"},
+    {id:"gold",name:"Gold Board",price:50,icon:"🥇",code:"G"},
+    {id:"platinum",name:"Platinum Board",price:100,icon:"💠",code:"P"}
+  ];
+
+  // Browser storage is only for this prototype. It is not server storage.
+  const read = (key,fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  };
+  const write = (key,value) => {
+    try { localStorage.setItem(key,JSON.stringify(value)); } catch {}
+  };
+
+  let activeLevel = read("cog-level","foundation");
+  let inviteCount = read("cog-invites",0);
+  let profile = read("cog-profile",null);
+  let statuses = read("cog-statuses",{});
+  let isLogin = false;
+  let messages = read("cog-messages",[
+    {name:"Community guide",text:"Welcome. Be kind, protect privacy, and share only what you are comfortable sharing."}
+  ]);
+
+  const $ = id => document.getElementById(id);
+  const board = $("board");
+
+  function notify(text) {
+    $("toast").textContent = text;
+    $("toast").classList.add("show");
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(() => $("toast").classList.remove("show"),2800);
+  }
+
+  function canOpenLevel(index) {
+    // Demo rule: Bronze requires two invites; later levels are displayed in order.
+    return index < 2 || inviteCount >= 2;
+  }
+
+  function drawLevels() {
+    const list = $("levelList");
+    const select = $("boardSelect");
+    list.replaceChildren();
+    select.replaceChildren();
+
+    levels.forEach((level,index) => {
+      const open = canOpenLevel(index);
+      const item = document.createElement("button");
+      item.className = `level ${activeLevel===level.id?"active":""} ${open?"":"locked"}`;
+      item.innerHTML = `<span class="level-icon">${level.icon}</span>
+        <span><span class="level-name">${level.name}</span>
+        <span class="level-price">$${level.price} level</span></span>
+        <span class="level-state">${activeLevel===level.id?"CURRENT":open?"OPEN":"LOCKED"}</span>`;
+      item.addEventListener("click",() => chooseLevel(level,index));
+      list.appendChild(item);
+
+      const option = document.createElement("option");
+      option.value = level.id;
+      option.textContent = `${level.name} · $${level.price}`;
+      option.disabled = !open;
+      option.selected = activeLevel === level.id;
+      select.appendChild(option);
+    });
+  }
+
+  function chooseLevel(level,index) {
+    if (!canOpenLevel(index)) {
+      notify("In this demo, Bronze and later levels unlock after two recorded invites.");
+      return;
+    }
+    activeLevel = level.id;
+    write("cog-level",activeLevel);
+    render();
+  }
+
+  function drawBoard() {
+    const level = levels.find(x=>x.id===activeLevel) || levels[0];
+    $("boardTitle").textContent = level.name;
+    $("boardSubtitle").textContent = `Board #${level.code}-001 · 15 positions`;
+    board.querySelectorAll(".seat").forEach(x=>x.remove());
+
+    // 14 gifters/roles around one central Legend:
+    // two Guides, four Builders, and eight Gifters.
+    const seats = [
+      {role:"Guide",side:"left",x:37,y:50},
+      {role:"Guide",side:"right",x:63,y:50},
+      {role:"Builder",side:"left",x:25,y:34},
+      {role:"Builder",side:"left",x:25,y:66},
+      {role:"Builder",side:"right",x:75,y:34},
+      {role:"Builder",side:"right",x:75,y:66},
+      {role:"Gifter",side:"left",x:10,y:20},
+      {role:"Gifter",side:"left",x:10,y:40},
+      {role:"Gifter",side:"left",x:10,y:60},
+      {role:"Gifter",side:"left",x:10,y:80},
+      {role:"Gifter",side:"right",x:90,y:20},
+      {role:"Gifter",side:"right",x:90,y:40},
+      {role:"Gifter",side:"right",x:90,y:60},
+      {role:"Gifter",side:"right",x:90,y:80}
+    ];
+
+    seats.forEach((seat,index) => {
+      const id = `${activeLevel}-${index+1}`;
+      const status = statuses[id] || "pending";
+      const node = document.createElement("div");
+      node.className = `seat ${status}`;
+      node.style.left = seat.x+"%";
+      node.style.top = seat.y+"%";
+      node.title = `${seat.role} · position ${index+1} · ${status}`;
+      const icon = status==="filled" ? "✓" : status==="removed" ? "×" :
+        status==="invites-two" ? "🌈" : status==="pending" ? "＋" : "•";
+      node.innerHTML = `<span class="seat-icon">${icon}</span><span class="seat-num">${String(index+1).padStart(2,"0")}</span>`;
+      board.appendChild(node);
+    });
+
+    $("boardCount").textContent = "1 Legend · 2 Guides · 4 Builders · 8 Gifters. New accounts join as Gifters.";
+    populateMembers();
+  }
+
+  function populateMembers() {
+    const select = $("memberSelect");
+    select.replaceChildren();
+    for (let i=1;i<=14;i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = `Gifter position ${String(i).padStart(2,"0")}`;
+      select.appendChild(option);
+    }
+  }
+
+  function drawChat() {
+    const root = $("chat");
+    root.replaceChildren();
+    messages.forEach(message => {
+      const item = document.createElement("div");
+      item.className = `message ${profile && message.name===profile.fullName?"mine":""}`;
+      const name = document.createElement("div");
+      name.className = "message-name";
+      name.textContent = message.name;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = message.text;
+      item.append(name,bubble);
+      root.appendChild(item);
+    });
+    root.scrollTop = root.scrollHeight;
+  }
+
+  function updateAccountUI() {
+    const loggedIn = Boolean(profile);
+    $("userChip").style.display = loggedIn ? "inline-block" : "none";
+    $("userChip").textContent = loggedIn ? `Gifter · ${profile.fullName}` : "";
+    $("authButton").textContent = loggedIn ? "Account" : "Create account";
+    $("logoutButton").hidden = !loggedIn;
+  }
+
+  function updateInviteUI() {
+    const token = profile ? btoa(profile.email).replace(/[^a-z0-9]/gi,"").slice(0,10) : "welcome";
+    $("inviteLink").value = `${location.origin}${location.pathname}?invite=${token}`;
+    $("inviteCount").textContent = `${inviteCount} / 2`;
+  }
+
+  function render() {
+    drawLevels();
+    drawBoard();
+    drawChat();
+    updateAccountUI();
+    updateInviteUI();
+  }
+
+  function showModal(id) { $(id).classList.add("open"); }
+  function hideModal(id) { $(id).classList.remove("open"); }
+  document.querySelectorAll("[data-close]").forEach(button =>
+    button.addEventListener("click",()=>hideModal(button.dataset.close)));
+  document.querySelectorAll(".backdrop").forEach(backdrop =>
+    backdrop.addEventListener("click",event=>{if(event.target===backdrop)hideModal(backdrop.id)}));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") document.querySelectorAll(".backdrop.open").forEach(x=>hideModal(x.id));
+  });
+
+  function setAuthMode(login) {
+    isLogin = login;
+    $("authTitle").textContent = login ? "Log in" : "Create your account";
+    $("authDescription").textContent = login
+      ? "Log in to your demo profile."
+      : "Join as a gifter and be part of a community that helps good things grow.";
+    $("registerFields").style.display = login ? "none" : "block";
+    $("authSubmit").textContent = login ? "Log in to demo" : "Create demo account";
+    $("authSwitch").textContent = login
+      ? "New here? Create an account"
+      : "Already have an account? Log in";
+    $("password").autocomplete = login ? "current-password" : "new-password";
+  }
+
+  $("authButton").addEventListener("click",()=>{
+    setAuthMode(Boolean(profile));
+    if(profile) {
+      $("fullName").value = profile.fullName || "";
+      $("email").value = profile.email || "";
+    }
+    showModal("authModal");
+  });
+  $("joinButton").addEventListener("click",()=>{
+    setAuthMode(false);
+    showModal("authModal");
+  });
+  $("authSwitch").addEventListener("click",()=>setAuthMode(!isLogin));
+
+  if(window.intlTelInput) {
+    window.intlTelInput($("phone"),{
+      initialCountry:"auto",
+      separateDialCode:true,
+      geoIpLookup:callback=>callback("us"),
+      loadUtils:()=>import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
+    });
+  }
+
+  $("authForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if(isLogin) {
+      const saved = read("cog-demo-login",null);
+      if(!saved || saved.email!==email || saved.password!==password) {
+        notify("Demo login details not found. Create a demo account first.");
+        return;
+      }
+      profile = saved.profile;
+    } else {
+      const fullName = $("fullName").value.trim();
+      const phone = $("phone").value.trim();
+      if(!fullName || !phone) {
+        notify("Please enter your name and phone number.");
+        return;
+      }
+      profile = {fullName,email,phone,role:"gifter"};
+      // Demo only. Never store passwords in browser storage in a real application.
+      write("cog-demo-login",{email,password,profile});
+      statuses[`${activeLevel}-7`] = "pending";
+      write("cog-statuses",statuses);
+    }
+    write("cog-profile",profile);
+    hideModal("authModal");
+    render();
+    notify("Demo profile ready. You are shown as a Gifter.");
+  });
+
+  $("logoutButton").addEventListener("click",()=>{
+    profile = null;
+    localStorage.removeItem("cog-profile");
+    render();
+    notify("Logged out of this demo.");
+  });
+
+  $("boardSelect").addEventListener("change",event=>{
+    activeLevel=event.target.value;
+    write("cog-level",activeLevel);
+    render();
+  });
+
+  $("copyInvite").addEventListener("click",async()=>{
+    try {
+      await navigator.clipboard.writeText($("inviteLink").value);
+      notify("Invitation link copied.");
+    } catch {
+      $("inviteLink").select();
+      document.execCommand("copy");
+      notify("Invitation link copied.");
+    }
+  });
+
+  $("demoInvite").addEventListener("click",()=>{
+    inviteCount=Math.min(2,inviteCount+1);
+    write("cog-invites",inviteCount);
+    render();
+    notify(inviteCount===2?"Two demo invites recorded.":"One demo invite recorded.");
+  });
+
+  $("splitButton").addEventListener("click",()=>{
+    notify("Board-split preview only. Production splitting must be handled and verified on the server.");
+  });
+
+  // This prototype has no secure role system. The button is deliberately not exposed as a
+  // production permission; connect it to a server-side legend role before deployment.
+  $("approveButton").addEventListener("click",()=>{
+    const id=`${activeLevel}-${$("memberSelect").value}`;
+    statuses[id]="filled";
+    write("cog-statuses",statuses);
+    hideModal("legendModal");
+    render();
+    notify("Gifter marked approved in this local demo.");
+  });
+  $("removeButton").addEventListener("click",()=>{
+    const id=`${activeLevel}-${$("memberSelect").value}`;
+    statuses[id]="removed";
+    write("cog-statuses",statuses);
+    hideModal("legendModal");
+    render();
+    notify("Gifter marked removed in this local demo.");
+  });
+
+  $("chatForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const text=$("chatInput").value.trim();
+    if(!text)return;
+    messages.push({name:profile?.fullName||"Guest",text});
+    messages=messages.slice(-100);
+    write("cog-messages",messages);
+    $("chatInput").value="";
+    drawChat();
+  });
+
+  // The legend controls modal is not exposed to ordinary users in this mockup.
+  // Wire this button to server-verified legend permissions in production.
+  $("legendModal").addEventListener("show",()=>{});
+
+  render();
+</script>
+
+<script></script></body></html>
